@@ -1,0 +1,22 @@
+{
+  "name": "appcontact",
+  "version": "1.0.0",
+  "description": "Create App contact with combining Npm and Core module",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon app.js",
+    "dev": "ls",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Muhamad Yaldriyan",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^24.2.0",
+    "nodemon": "^3.1.10"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "validator": "^13.5.2",
+    "yargs": "^18.0.0"
+  }
+}
