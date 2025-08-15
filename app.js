@@ -2,6 +2,9 @@
 const contacts = require('./contacts')
 const yargs = require('yargs/yargs')
 const { hideBin } = require('yargs/helpers')
+const { command } = require('yargs')
+const { describe } = require('yargs')
+const { demandOption } = require('yargs')
 // const argv = console.log(process.argv[2])
 const argv = yargs(hideBin(process.argv))
     .command({
@@ -29,9 +32,36 @@ const argv = yargs(hideBin(process.argv))
         }
     })
 
-    .demandCommand()
-    .help()
-    .parse()
+    // .demandCommand()
+    // .help()
+    // .parse()
+
+.command({
+    command : 'list',
+    describe : 'Menampilkan list kontak',
+    handler : function() {
+        contacts.listContact()
+    }
+})
+
+.command( {
+    command : 'detail',
+    describe : 'Cek detail target',
+    builder : {
+        nama : {
+            describe : 'nama',
+            demandOption : 'true',
+            type : 'string'
+        }
+    },
+    handler : function (argv) {
+        contacts.detailContact(argv.nama)
+    }
+})
+.demandCommand()
+.help()
+.parse()
+
 // const main = async () => {
 //     const name = await contacts.pertanyaan('Silahkan Masukan Nama :')
 //     const telp = await contacts.pertanyaan('Silahkan Masukan No. telp :')

@@ -84,40 +84,40 @@ const simpanContact = (name, telp, email) => {
     const contacts = JSON.parse(contactBuffer)
     // Baru 
 
-        // check duplikat 
+    // check duplikat 
 
-        const duplikat = contacts.find(function (contact, i) {
-            return (
-                contact.email.toLowerCase() === email.toLowerCase() ||
-                contact.name.toLowerCase() === name.toLowerCase()
-            )
-        })
-        if (duplikat) {
-            console.log(chalk.black.bold.bgRedBright(`Maaf kamu ${name}, ❌ sudah terinput di System, Gunakan Email lain !`))
-            return false
-            // console.log(duplikat)
-        }
-        // selesai
+    const duplikat = contacts.find(function (contact, i) {
+        return (
+            contact.email.toLowerCase() === email.toLowerCase() ||
+            contact.name.toLowerCase() === name.toLowerCase()
+        )
+    })
+    if (duplikat) {
+        console.log(chalk.black.bold.bgRedBright(`Maaf kamu ${name}, ❌ sudah terinput di System, Gunakan Email lain !`))
+        return false
+        // console.log(duplikat)
+    }
+    // selesai
 
-        // cek validasi nomor 
-        if (telp) {
-            if (!validator.isMobilePhone(telp, 'id-ID')) {
-                console.log(chalk.black.bold.bgRedBright(`Maaf ${name} ❌ Nomor tidak valid!`))
-                return false
-            }
-        }
-        // selesai
-
-        // cek validasi email 
-        if (!validator.isEmail(email)) {
-            console.log(chalk.black.bold.bgRedBright(`Maaf ${name} ❌ Email tidak valid!`))
+    // cek validasi nomor 
+    if (telp) {
+        if (!validator.isMobilePhone(telp, 'id-ID')) {
+            console.log(chalk.red.bold.inverse(`Maaf ${name} ❌ Nomor tidak valid!`))
             return false
         }
-        // selesai
+    }
+    // selesai
+
+    // cek validasi email 
+    if (!validator.isEmail(email)) {
+        console.log(chalk.red.inverse.bold(`Maaf ${name} ❌ Email tidak valid!`))
+        return false
+    }
+    // selesai
 
     // selesai
 
-    
+
 
     contacts.push(contact)
 
@@ -125,12 +125,64 @@ const simpanContact = (name, telp, email) => {
     fs.writeFileSync(contactPath, JSON.stringify(contacts, null, 2), 'utf8')
 
     // console.log thanks
-    console.log(chalk.blackBright.bold.bgGreenBright(`✅ Terimakasih ${name} sudah memasukan data !`))
+    console.log(chalk.green.inverse.bold(`✅ Terimakasih ${name} sudah memasukan data !`))
 
     // rl.close()
 }
 
+const loadContact = () => {
+    const contactBuffer = fs.readFileSync(contactPath, 'utf8')
+    const contacts = JSON.parse(contactBuffer)
+
+    return (
+        contacts
+    )
+
+}
+
+const listContact = () => {
+    // showing list of contact
+    console.log(chalk.cyan.inverse.bold(`Daftar Kontak :`))
+    const contacts = loadContact().forEach(function(contact, i) {
+        console.log(
+            `${String(i+1)}. | ` +
+            `Name : ${contact.name.padEnd(10)} |    ` +
+            `Telp : ${contact.telp.padEnd(20)}`
+        )
+    })
+
+    return contacts
+
+}
+
+// add detail contact
+
+const detailContact = (name) => {
+    const contacts = loadContact()
+    const contact = contacts.find((contact) => {
+        return contact.name.toLowerCase() === name.toLowerCase()
+    })
+    if (!contact) {
+        console.log(chalk.black.bold.bgRedBright(`Maaf ${name} ❌ Nama tidak ditemukan!`))
+        return false
+    }
+    
+    const cc = contacts.forEach((contact, i) => {
+        console.log(
+            `${String(i+1)}.   |` +
+            `Name :${contact.name.padEnd(20)}  |` +
+            `Email :${contact.email.padEnd(30)}|` +
+            `Contact :${contact.telp}`
+        )
+    })
+
+    return cc
+   
+}
+
 module.exports = {
     // pertanyaan,
-    simpanContact
+    simpanContact,
+    listContact,
+    detailContact
 }
