@@ -1,3 +1,16 @@
+// const string = 'yaldriyan sandika belajar js'
+// const arr = 'yaldriyan sandika'
+// console.log(arr.split(' '))
+// const split = string.split(" ")
+// console.log(split)
+// console.log(split.length)
+
+// console.log(string.length)
+// const trim = string.trim()
+// console.log(trim)
+// console.log(trim.length)
+
+
 
 const contacts = require('./contacts')
 const yargs = require('yargs/yargs')
@@ -12,17 +25,17 @@ const argv = yargs(hideBin(process.argv))
         describe: 'Menambahkan contact baru',
         builder: {
             nama: {
-                describe: 'Nama',
+                describe: 'Input name of target',
                 demandOption: true,
                 type: 'string'
             },
             telp: {
-                describe: 'Nama',
+                describe: 'Input telp of target',
                 demandOption: false,
                 type: 'string'
             },
             email: {
-                describe: 'Nama',
+                describe: 'Input email of target',
                 demandOption: true,
                 type: 'string'
             }
@@ -49,7 +62,7 @@ const argv = yargs(hideBin(process.argv))
     describe : 'Cek detail target',
     builder : {
         nama : {
-            describe : 'nama',
+            describe : 'Input name of target',
             demandOption : 'true',
             type : 'string'
         }
@@ -58,6 +71,23 @@ const argv = yargs(hideBin(process.argv))
         contacts.detailContact(argv.nama)
     }
 })
+
+.command({
+    command : 'remove',
+    describe : 'Menghapus kontak yang terpilih',
+    builder : {
+        nama : {
+            describe : 'Input your name',
+            demandOption : 'true',
+            type : 'string',
+        }
+    },
+    handler : function(argv) {
+
+        contacts.removeContact(argv.nama)
+    }
+})
+
 .demandCommand()
 .help()
 .parse()

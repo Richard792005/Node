@@ -143,9 +143,9 @@ const loadContact = () => {
 const listContact = () => {
     // showing list of contact
     console.log(chalk.cyan.inverse.bold(`Daftar Kontak :`))
-    const contacts = loadContact().forEach(function(contact, i) {
+    const contacts = loadContact().forEach(function (contact, i) {
         console.log(
-            `${String(i+1)}. | ` +
+            `${String(i + 1)}. | ` +
             `Name : ${contact.name.padEnd(10)} |    ` +
             `Telp : ${contact.telp.padEnd(20)}`
         )
@@ -166,10 +166,10 @@ const detailContact = (name) => {
         console.log(chalk.black.bold.bgRedBright(`Maaf ${name} ❌ Nama tidak ditemukan!`))
         return false
     }
-    
+
     const cc = contacts.forEach((contact, i) => {
         console.log(
-            `${String(i+1)}.   |` +
+            `${String(i + 1)}.   |` +
             `Name :${contact.name.padEnd(20)}  |` +
             `Email :${contact.email.padEnd(30)}|` +
             `Contact :${contact.telp}`
@@ -177,12 +177,70 @@ const detailContact = (name) => {
     })
 
     return cc
-   
+
+}
+
+
+const removeContact = (name) => {
+    let names = []
+    // check jika--nama="" adalah array maka gunakan
+    if (Array.isArray(name) === true) {
+        names = name
+    }
+    else {
+        names = name.split(',').map(function (n) {
+            return n.trim()
+        })
+    }
+
+    const contacts = loadContact()
+    // output : [{nama : , telp :, email :,}]
+    names.forEach(function (n, i) {
+        const contact = contacts.find((c) => {
+            return c.name.toLowerCase() === n.toLowerCase()
+        })
+        if (!contact) {
+            console.log(chalk.red.inverse.bold(`${name} tidak ditemukan oleh sistem !`))
+        }
+    })
+
+    const newContacts2 = contacts.filter(function (contact, i) {
+        return !names.some(n => n.toLowerCase() === contact.name.toLowerCase())
+    })
+
+    // some dijalankan untuk tiap contact
+    // Untuk contact.name = "Yaldriyan" → names.some(...) mengecek 'yaldriyan' === 'yaldriyan' → true
+    // Untuk contact.name = "Sandika" → names.some(...) mengecek 'sandika' === 'sandika' → true
+    // Untuk contact.name = "Budi" → names.some(...) mengecek 'budi' === 'yaldriyan' dan 'budi' === 'sandika' → false
+    // !some membalik hasil
+    // Yaldriyan → !true → false → filter menghapus contact ini
+    // Sandika → !true → false → filter menghapus contact ini
+    // Budi → !false → true → filter mempertahankan contact ini
+    // filter mengembalikan array baru
+    // Hanya yang true setelah !some dimasukkan → [ { name: 'Budi', telp: '789' } ]
+    // Jadi intinya: filter memilih item yang !some = true` → yang tidak ada di daftar nama yang mau dihapus.
+    // akan mengembalikan array baru nama di contact yang tidak sama dengan input nama 
+    // misal kita msukan nama yaldriyan , maka yaldriyan tidak akan di tampilkan 
+    // [
+    //     { name: 'Sandika', telp: 'bla bla bla', email: 'Sandika@gmail.com'}
+    // ]
+
+    // console.log(newContacts)
+
+    console.log(chalk.green.inverse.bold(`✅ ${name} sudah berhasil di hapus !`))
+    fs.writeFileSync(contactPath, JSON.stringify(newContacts1, null, 2))
+
+    // const check =(contacts.length)
+    // const check2 =(newContacts.length)
+    // console.log( `length 1 : ${check} length 2 : ${check2}`)
+    // console.log(newContacts)
+
 }
 
 module.exports = {
     // pertanyaan,
     simpanContact,
     listContact,
-    detailContact
+    detailContact,
+    removeContact
 }
