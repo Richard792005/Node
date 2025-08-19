@@ -184,17 +184,26 @@ const detailContact = (name) => {
 const removeContact = (name) => {
     let names = []
     // check jika--nama="" adalah array maka gunakan
+    // pasti kalau input nya --nama="Sandika" --nama="Yaldriyan" maka yargs akan ubah ke array jadi nama = [Sandika, Yaldriyan]
+    
     if (Array.isArray(name) === true) {
         names = name
+        // sekarang names = []
     }
+    // kalau bukan array maka harus diubah ke array
+        // misal inputnya  --nama="Sandika, Yaldriyan" itu yargs otomatis jadi string digabung, makanya harus dipisah
+        //  >>>> --nama= ["Sandika" , "Yaldriyan"]
     else {
         names = name.split(',').map(function (n) {
             return n.trim()
         })
     }
+    //sudah dapat names yang beirisi pasti array
 
     const contacts = loadContact()
     // output : [{nama : , telp :, email :,}]
+
+    // looping names array agar setiap isinya itu di cek apakah setiap nama sama dengan nama di dalam contacts
     names.forEach(function (n, i) {
         const contact = contacts.find((c) => {
             return c.name.toLowerCase() === n.toLowerCase()
@@ -204,8 +213,16 @@ const removeContact = (name) => {
         }
     })
 
+    // gunakan filter untuk menghapus contact yang ada di names array
+    // sekarang pakai .some pada names array agar setiap isinya di cek ada yang sama dengan contacts atau tidak
     const newContacts2 = contacts.filter(function (contact, i) {
-        return !names.some(n => n.toLowerCase() === contact.name.toLowerCase())
+        const cek = names.some(function(n) {
+            return n.toLowerCase() === contact.name.toLowerCase() //kalau ada yang sama maka cek akan true
+        })
+        // karena some menghasilkan nilai true or false
+        // kita filter hanya mengembalikan item yang !some atau bukan true 
+        // jadi false maka akan di hapus
+        return cek === false
     })
 
     // some dijalankan untuk tiap contact
@@ -228,7 +245,7 @@ const removeContact = (name) => {
     // console.log(newContacts)
 
     console.log(chalk.green.inverse.bold(`✅ ${name} sudah berhasil di hapus !`))
-    fs.writeFileSync(contactPath, JSON.stringify(newContacts1, null, 2))
+    fs.writeFileSync(contactPath, JSON.stringify(newContacts2, null, 2))
 
     // const check =(contacts.length)
     // const check2 =(newContacts.length)
